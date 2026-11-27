@@ -23,4 +23,4 @@ Central server, database, real multi-user sync, cross-school admin console, clou
 Roles are chosen on the device and are not a security boundary.
 
 ## Build
-GitHub Actions builds the APK on every push to `main` and attaches it to a Release.
+GitHub Actions runs analyze and tests on every push. The APK is built and released only when the workflow is started manually.

@@ -1,4 +1,4 @@
-name: Build APK
+name: Test and build
 on:
   push:
     branches: [main]
@@ -21,14 +21,19 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
-      - run: flutter build apk --release
+      - name: Build APK (manual run only)
+        if: github.event_name == 'workflow_dispatch'
+        run: flutter build apk --release
       - name: Name the APK
+        if: github.event_name == 'workflow_dispatch'
         run: cp build/app/outputs/flutter-apk/app-release.apk neurolearn-v0.1.0-build${{ github.run_number }}.apk
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: neurolearn-apk
           path: neurolearn-*.apk
       - name: Publish release
+        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
