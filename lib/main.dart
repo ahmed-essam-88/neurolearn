@@ -1,15 +1,18 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'auth.dart';
 import 'store.dart';
 import 'screens/splash.dart';
 
 final app = AppState();
+final auth = AuthService();
 
 String tr(String en, String ar) => app.ar ? ar : en;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await app.load();
+  await auth.load();
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor: Colors.transparent));
   runApp(const NeuroLearnApp());
 }

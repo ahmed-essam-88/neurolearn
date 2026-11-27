@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'auth_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import '../data/content.dart';
 import '../main.dart';
@@ -117,6 +118,14 @@ class _ProfileSettingsState extends State<ProfileSettings> {
           onSelectionChanged: (s) { p.role = s.first; app.changed(); },
         ),
       ])),
+      Section(tr('Account', 'الحساب'), ListenableBuilder(listenable: auth, builder: (c, _) => ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Icon(auth.signedIn ? Icons.verified_user : Icons.person_outline),
+        title: Text(auth.signedIn ? (auth.email ?? '') : tr('Guest (no account)', 'ضيف (بدون حساب)')),
+        subtitle: Text(auth.signedIn ? tr('Tap to manage', 'اضغط للإدارة') : tr('Sign in or create an account (optional)', 'سجّل الدخول أو أنشئ حساباً (اختياري)')),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => Navigator.of(c).push(MaterialPageRoute(builder: (_) => const AuthScreen())),
+      ))),
       Section(tr('Settings', 'الإعدادات'), const SettingsPanel()),
       Section(tr('How personalisation works', 'كيف يعمل التخصيص'), Text(tr(
           'Mastery: Bayesian knowledge tracing (learn 0.15, guess 0.2, slip 0.1; fixed defaults, not trained on data).\nDifficulty: easy below 45% mastery, medium below 75%, hard above; moves up after 3 correct in a row, down after 2 wrong.\nReview: SM-2 spaced repetition for missed questions.\nRecommendations: rules on prerequisites, mastery gaps and due reviews. Each one shows its reason.\nNo data leaves this phone.',

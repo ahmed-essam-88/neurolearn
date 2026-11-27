@@ -15,7 +15,7 @@ Adaptive learning app (Flutter, Android). Everything runs on the phone: no serve
 | Tutor | limited: rule-based, solves arithmetic and linear equations step by step, explains the built-in lessons. It is not a language model. |
 | Teacher: classes, assigned topics, question bank, approve generated questions, class gaps | working on one device. Student results arrive by a copy-paste progress code. |
 | Admin: topic on/off, content counts | device-only |
-| Login / accounts / email verification | not yet (phase 2: Firebase) |
+| Login / accounts / email verification | working in code, optional: Firebase Auth (email+password, verify email, reset password) via REST. Needs internet; not tested against a real device. Learning data never leaves the phone |
 
 ## Not built (needs paid or always-on hosting)
 Central server, database, real multi-user sync, cross-school admin console, cloud LLM tutor, video lessons, curriculum import.

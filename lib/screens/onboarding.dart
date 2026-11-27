@@ -3,6 +3,7 @@ import '../models.dart';
 import '../data/content.dart';
 import '../main.dart';
 import 'common.dart';
+import 'auth_screen.dart';
 import 'shell.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -155,6 +156,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ]),
         const SizedBox(height: 12),
         TextField(controller: _obj, decoration: InputDecoration(labelText: tr('Learning goal (optional)', 'هدف التعلم (اختياري)'))),
+        const SizedBox(height: 8),
+        ListenableBuilder(listenable: auth, builder: (c, _) => OutlinedButton.icon(
+          icon: Icon(auth.signedIn ? Icons.verified_user : Icons.login),
+          label: Text(auth.signedIn ? (auth.email ?? '') : tr('Sign in or create account (optional)', 'تسجيل الدخول أو إنشاء حساب (اختياري)')),
+          onPressed: () => Navigator.of(c).push(MaterialPageRoute(builder: (_) => const AuthScreen())),
+        )),
         const SizedBox(height: 8),
         Text(tr('Leave subjects empty to see all. You can change everything later in Profile.', 'اترك المواد فارغة لعرض الكل. يمكنك تغيير كل شيء لاحقاً من الملف الشخصي.'), style: Theme.of(context).textTheme.bodySmall),
       ]);
