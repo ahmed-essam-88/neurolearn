@@ -127,6 +127,54 @@ const topics = <Topic>[
         ['What does range(1, 5) produce?', '1, 2, 3, 4'],
         ['How to avoid an infinite while loop?', 'Make sure the condition eventually becomes False.'],
       ]),
+  Topic(
+      'math_ratio',
+      'math',
+      'Ratios and proportions',
+      'النسبة والتناسب',
+      ['math_frac'],
+      'A ratio compares two quantities, for example 2:3. Two ratios are equal (a proportion) when their fractions are equal: a/b = c/d. To scale a ratio, multiply or divide both parts by the same number. To share an amount in ratio a:b, split it into a + b equal parts.\n\nExample: share 20 in the ratio 1:3. Parts = 4, one part = 5, so the shares are 5 and 15.',
+      'النسبة تقارن كميتين مثل 2:3. تتناسب نسبتان إذا تساوى الكسران: أ/ب = جـ/د. لتكبير نسبة أو تصغيرها اضرب أو اقسم الحدين في العدد نفسه. لتقسيم كمية بنسبة أ:ب قسّمها إلى (أ + ب) جزءاً متساوياً.\n\nمثال: قسّم 20 بنسبة 1:3. عدد الأجزاء 4، الجزء 5، فالنصيبان 5 و15.',
+      [
+        ['How do you share an amount in the ratio a:b?', 'Split it into a + b equal parts.'],
+        ['When are two ratios in proportion?', 'When their fractions are equal.'],
+      ]),
+  Topic(
+      'sci_energy',
+      'science',
+      'Energy',
+      'الطاقة',
+      ['sci_force'],
+      'Energy is the ability to do work, measured in joules (J). Kinetic energy is energy of motion: KE = ½ m v². Gravitational potential energy is stored by height: PE = m g h (g about 10 m/s²). Energy is never created or destroyed, it changes form (conservation of energy).',
+      'الطاقة هي القدرة على بذل شغل وتقاس بالجول (J). طاقة الحركة = ½ ك ع². طاقة الوضع = ك × ج × ع (ج حوالي 10 م/ث²). الطاقة لا تفنى ولا تستحدث لكنها تتحول من شكل لآخر (قانون حفظ الطاقة).',
+      [
+        ['Unit of energy?', 'Joule (J)'],
+        ['Kinetic energy formula?', 'KE = ½ m v²'],
+      ]),
+  Topic(
+      'cs_list',
+      'cs',
+      'Lists',
+      'القوائم',
+      ['cs_var'],
+      'A list stores several values in order: nums = [4, 8, 15]. Positions (indexes) start at 0, so nums[0] is 4. len(nums) gives the length. nums.append(16) adds to the end. A negative index counts from the end: nums[-1] is the last item.',
+      'القائمة تخزن عدة قيم بترتيب: nums = [4, 8, 15]. الفهرس يبدأ من 0 لذلك nums[0] تساوي 4. len(nums) تعطي الطول. nums.append(16) تضيف في النهاية. الفهرس السالب يعد من النهاية: nums[-1] هو آخر عنصر.',
+      [
+        ['What is the first index of a list?', '0'],
+        ['What does len(x) return?', 'The number of items.'],
+      ]),
+  Topic(
+      'cs_func',
+      'cs',
+      'Functions',
+      'الدوال',
+      ['cs_loop'],
+      'A function is a named block of code you can reuse. Define it with def, give it parameters, and send a value back with return: def add(a, b): return a + b. Calling add(2, 3) gives 5. Variables made inside a function are local to it.',
+      'الدالة كتلة كود لها اسم يمكن إعادة استخدامها. نعرّفها بـ def ونعطيها مدخلات (parameters) ونعيد قيمة بـ return: def add(a, b): return a + b. استدعاء add(2, 3) يعطي 5. المتغيرات داخل الدالة محلية لها.',
+      [
+        ['Which keyword defines a function in Python?', 'def'],
+        ['What does return do?', 'Sends a value back to the caller.'],
+      ]),
 ];
 
 const _t = ['True', 'False'];
@@ -202,6 +250,34 @@ const baseQuestions = <Question>[
   Question('cl4', 'cs_loop', 2, 'total = 0; for i in range(1, 4): total += i. What is total?', ['6', '10', '3', '4'], '6', '1 + 2 + 3 = 6.'),
   Question('cl5', 'cs_loop', 3, 'i = 0; while i < 3: i += 1. What is i after the loop?', ['3', '2', '0', 'Infinite loop'], '3', 'The loop stops as soon as i reaches 3.'),
   Question('cl6', 'cs_loop', 3, 'What prevents an infinite while loop?', ['The condition eventually becomes False', 'Using a bigger number', 'Adding a comment', 'Using a string'], 'The condition eventually becomes False', 'Something in the loop must change the condition.'),
+  // Ratios
+  Question('mr1', 'math_ratio', 1, 'Simplify the ratio 6:9.', ['2:3', '3:2', '1:3', '6:3'], '2:3', 'Divide both parts by 3.'),
+  Question('mr2', 'math_ratio', 1, 'True or false: 2:5 and 4:10 are in proportion.', _t, 'True', '4:10 simplifies to 2:5.'),
+  Question('mr3', 'math_ratio', 2, 'Share 40 in the ratio 3:5. What is the larger share?', ['25', '15', '24', '20'], '25', '8 parts, one part = 5, so 5 × 5 = 25.'),
+  Question('mr4', 'math_ratio', 2, 'If 3 pens cost 12, how much do 7 pens cost at the same price?', ['28', '21', '36', '84'], '28', 'One pen costs 4, so 7 pens cost 28.'),
+  Question('mr5', 'math_ratio', 3, 'A map scale is 1:50000. Two towns are 4 cm apart on the map. What is the real distance?', ['2 km', '20 km', '200 m', '0.2 km'], '2 km', '4 × 50000 = 200000 cm = 2000 m = 2 km.'),
+  Question('mr6', 'math_ratio', 3, 'Paint is mixed red:white = 2:7. How much white is needed for 10 litres of red?', ['35 litres', '14 litres', '70 litres', '5 litres'], '35 litres', '10 is 5 times 2, so white = 5 × 7 = 35.'),
+  // Energy
+  Question('se1', 'sci_energy', 1, 'What is the unit of energy?', ['Joule', 'Newton', 'Watt', 'Volt'], 'Joule', 'Energy is measured in joules.'),
+  Question('se2', 'sci_energy', 1, 'True or false: energy can be created from nothing.', _t, 'False', 'Energy is conserved: it only changes form.'),
+  Question('se3', 'sci_energy', 2, 'A 2 kg object moves at 3 m/s. What is its kinetic energy?', ['9 J', '6 J', '18 J', '4.5 J'], '9 J', '½ × 2 × 3² = 9.'),
+  Question('se4', 'sci_energy', 2, 'A 5 kg object is lifted 2 m (g = 10 m/s²). What potential energy does it gain?', ['100 J', '10 J', '50 J', '7 J'], '100 J', 'PE = m g h = 5 × 10 × 2 = 100.'),
+  Question('se5', 'sci_energy', 3, 'A ball falls and loses 40 J of potential energy. Ignoring air resistance, how much kinetic energy does it gain?', ['40 J', '0 J', '80 J', '20 J'], '40 J', 'Energy is conserved: lost potential becomes kinetic.'),
+  Question('se6', 'sci_energy', 3, 'If the speed of an object doubles, its kinetic energy becomes...', ['4 times larger', '2 times larger', 'the same', '8 times larger'], '4 times larger', 'KE depends on v squared, and 2² = 4.'),
+  // Lists
+  Question('cn1', 'cs_list', 1, 'nums = [4, 8, 15]. What is nums[0]?', ['4', '8', '15', '0'], '4', 'Indexes start at 0.'),
+  Question('cn2', 'cs_list', 1, 'What does len([5, 6, 7, 8]) return?', ['4', '3', '8', '26'], '4', 'It counts the items.'),
+  Question('cn3', 'cs_list', 2, 'nums = [4, 8, 15]. What is nums[-1]?', ['15', '4', '8', 'Error'], '15', 'A negative index counts from the end.'),
+  Question('cn4', 'cs_list', 2, 'x = [1, 2]; x.append(3). What is x now?', ['[1, 2, 3]', '[3, 1, 2]', '[1, 2]', '[4]'], '[1, 2, 3]', 'append adds to the end.'),
+  Question('cn5', 'cs_list', 3, 'a = [2, 4, 6]; total = 0; for n in a: total += n. What is total?', ['12', '6', '24', '9'], '12', '2 + 4 + 6 = 12.'),
+  Question('cn6', 'cs_list', 3, 'a = [1, 2, 3]. What does a[3] do?', ['Raises an IndexError', 'Returns 3', 'Returns 0', 'Returns None'], 'Raises an IndexError', 'Valid indexes are 0, 1, 2.'),
+  // Functions
+  Question('cf1', 'cs_func', 1, 'Which keyword defines a function in Python?', ['def', 'func', 'return', 'class'], 'def', 'Functions start with def.'),
+  Question('cf2', 'cs_func', 1, 'What does return do?', ['Sends a value back to the caller', 'Repeats the code', 'Deletes the function', 'Prints text'], 'Sends a value back to the caller', 'return ends the function and gives back a value.'),
+  Question('cf3', 'cs_func', 2, 'def add(a, b): return a + b. What is add(2, 3)?', ['5', '23', '6', 'None'], '5', '2 + 3 = 5.'),
+  Question('cf4', 'cs_func', 2, 'def f(x): return x * 2. What is f(f(3))?', ['12', '6', '9', '36'], '12', 'f(3) = 6 and f(6) = 12.'),
+  Question('cf5', 'cs_func', 3, 'def f(): x = 5; f(); then print(x) at top level (x not defined elsewhere). What happens?', ['NameError', 'Prints 5', 'Prints None', 'Prints 0'], 'NameError', 'x is local to the function.'),
+  Question('cf6', 'cs_func', 3, 'A function has no return statement. What does it return?', ['None', '0', 'An empty string', 'An error'], 'None', 'Python returns None by default.'),
 ];
 
 Topic topicById(String id) => topics.firstWhere((t) => t.id == id);

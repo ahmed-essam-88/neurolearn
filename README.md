@@ -10,7 +10,7 @@ Adaptive learning app (Flutter, Android). Everything runs on the phone: no serve
 | Diagnostic test (optional) | working |
 | Knowledge tracing (Bayesian, fixed default parameters) | working, unit tested |
 | Adaptive difficulty, spaced repetition (SM-2), recommendations with reasons, learning path | working, unit tested |
-| Lessons, flashcards, practice, timed tests, results with topic/difficulty analysis | working (11 topics, 66 hand-written questions, English questions) |
+| Lessons, flashcards, practice, timed tests, results with topic/difficulty analysis | working (15 topics, 90 hand-written questions, English questions) |
 | Question generator (maths, answer re-checked by a second method) | working |
 | Tutor | limited: rule-based, solves arithmetic and linear equations step by step, explains the built-in lessons. It is not a language model. |
 | Teacher: classes, assigned topics, question bank, approve generated questions, class gaps | working on one device. Student results arrive by a copy-paste progress code. |
