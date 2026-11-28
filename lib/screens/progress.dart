@@ -137,6 +137,7 @@ class _ProfileSettingsState extends State<ProfileSettings> {
         onPressed: () => confirmReset(context, () => Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const SplashScreen()), (_) => false)),
       ),
       const SizedBox(height: 8),
+      Text('${tr('Developer', 'المطوّر')}: احمد عصام محمد توفيق حسن', style: Theme.of(context).textTheme.bodySmall),
       Text('NEUROLEARN v0.1', style: Theme.of(context).textTheme.bodySmall),
     ]);
     if (widget.embedded) return body;
